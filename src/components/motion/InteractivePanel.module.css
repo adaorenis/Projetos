@@ -1,0 +1,25 @@
+.panel {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.panel::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    rgba(213, 163, 33, 0.17),
+    transparent 34%
+  );
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+  transition: opacity 240ms var(--ease-premium);
+}
+
+.panel:hover::after {
+  opacity: 1;
+}

@@ -1,0 +1,77 @@
+:root {
+  --color-bg: #050505;
+  --color-bg-elevated: #0b0b0b;
+  --color-surface: #242629;
+  --color-surface-soft: #171819;
+  --color-text: #f2f0eb;
+  --color-text-muted: #aaa8a1;
+  --color-text-subtle: #6f706d;
+  --color-line: rgba(242, 240, 235, 0.1);
+  --color-line-strong: rgba(242, 240, 235, 0.18);
+  --color-graphite: #242629;
+  --color-gold: #d5a321;
+  --color-gold-soft: rgba(213, 163, 33, 0.14);
+  --color-gold-glow: rgba(213, 163, 33, 0.28);
+  --color-green-deep: #183b32;
+  --color-green: #183b32;
+  --color-green-readable: #d5a321;
+  --color-green-glow: rgba(213, 163, 33, 0.26);
+  --color-oxblood: #761c22;
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.38);
+  --shadow-gold: 0 24px 90px rgba(213, 163, 33, 0.13);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1.5rem;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-padding: clamp(1.25rem, 4vw, 6rem);
+  --container-max: 100rem;
+  --content-max: 82rem;
+  --reading-max: 44rem;
+  --grid-gap: clamp(1rem, 1.6vw, 2rem);
+  --section-space: clamp(3.75rem, 7vw, 7.5rem);
+  --section-space-compact: clamp(2.75rem, 5vw, 5.5rem);
+  --header-height: 5.25rem;
+  --font-display-xl: 3.5rem;
+  --font-display-lg: 2.75rem;
+  --font-heading: 2rem;
+  --font-subheading: 1.35rem;
+  --font-body-lg: 1.05rem;
+  --font-body: 0.98rem;
+  --font-small: 0.8rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --font-display-xl: 5.5rem;
+    --font-display-lg: 4.25rem;
+    --font-heading: 2.8rem;
+    --font-subheading: 1.55rem;
+    --font-body-lg: 1.15rem;
+    --font-body: 1.02rem;
+    --font-small: 0.84rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --font-display-xl: 7rem;
+    --font-display-lg: 5.4rem;
+    --font-heading: 3.5rem;
+    --font-subheading: 1.75rem;
+    --font-body-lg: 1.22rem;
+    --font-body: 1.06rem;
+    --font-small: 0.86rem;
+  }
+}
+
+@media (min-width: 90rem) {
+  :root {
+    --font-display-xl: 8.5rem;
+    --font-display-lg: 6.25rem;
+    --font-heading: 4rem;
+    --font-subheading: 1.95rem;
+    --font-body-lg: 1.3rem;
+    --font-body: 1.1rem;
+    --font-small: 0.88rem;
+  }
+}

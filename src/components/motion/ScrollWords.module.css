@@ -1,0 +1,40 @@
+.root {
+  display: block;
+  overflow: visible;
+}
+
+.word {
+  --reveal: 0%;
+  display: inline-block;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter, mask-image;
+}
+
+.word[data-mode="type"] {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 calc(var(--reveal) - 42%),
+    rgba(0, 0, 0, 0.82) calc(var(--reveal) - 26%),
+    rgba(0, 0, 0, 0.38) calc(var(--reveal) - 12%),
+    rgba(0, 0, 0, 0.08) calc(var(--reveal) - 4%),
+    transparent var(--reveal)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 calc(var(--reveal) - 42%),
+    rgba(0, 0, 0, 0.82) calc(var(--reveal) - 26%),
+    rgba(0, 0, 0, 0.38) calc(var(--reveal) - 12%),
+    rgba(0, 0, 0, 0.08) calc(var(--reveal) - 4%),
+    transparent var(--reveal)
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.highlight {
+  color: var(--color-gold);
+  text-shadow: 0 0 28px rgba(213, 163, 33, 0.22);
+}

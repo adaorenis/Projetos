@@ -1,0 +1,185 @@
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+}
+
+.field::before,
+.field::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.field::before {
+  background:
+    radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(242, 240, 235, 0.2), transparent 20rem),
+    radial-gradient(circle at 76% 18%, rgba(213, 163, 33, 0.12), transparent 18rem),
+    radial-gradient(circle at 18% 72%, rgba(242, 240, 235, 0.08), transparent 24rem);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+
+.field::after {
+  background:
+    linear-gradient(rgba(242, 240, 235, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 240, 235, 0.02) 1px, transparent 1px);
+  background-size: 5rem 5rem;
+  mask-image: radial-gradient(circle at var(--mouse-x) var(--mouse-y), black, transparent 76%);
+  opacity: 0.72;
+}
+
+.shape {
+  position: absolute;
+  top: -30vh;
+  left: var(--left);
+  display: block;
+  width: var(--width);
+  height: var(--height);
+  opacity: var(--opacity);
+  animation: fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  filter: drop-shadow(0 0 12px rgba(242, 240, 235, 0.18));
+  will-change: transform;
+}
+
+.shapeInner {
+  --base-rotate: 0deg;
+  --shape-r: 0deg;
+  --shape-x: 0px;
+  --shape-y: 0px;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(242, 240, 235, 0.34);
+  background:
+    radial-gradient(circle at 45% 45%, rgba(242, 240, 235, 0.34), transparent 55%),
+    rgba(242, 240, 235, 0.075);
+  box-shadow:
+    0 0 18px rgba(242, 240, 235, 0.22),
+    0 0 42px rgba(242, 240, 235, 0.09),
+    0 0 46px rgba(213, 163, 33, 0.065),
+    inset 0 0 14px rgba(242, 240, 235, 0.1);
+  transform: translate3d(var(--shape-x), var(--shape-y), 0) rotate(calc(var(--base-rotate) + var(--shape-r)));
+  transition:
+    box-shadow 280ms var(--ease-premium),
+    opacity 280ms var(--ease-premium),
+    transform 620ms var(--ease-premium);
+  will-change: transform;
+}
+
+.shape[data-force="1"] .shapeInner {
+  --shape-r: var(--pointer-r-1);
+  --shape-x: var(--pointer-x-1);
+  --shape-y: var(--pointer-y-1);
+}
+
+.shape[data-force="2"] .shapeInner {
+  --shape-r: var(--pointer-r-2);
+  --shape-x: var(--pointer-x-2);
+  --shape-y: var(--pointer-y-2);
+}
+
+.shape[data-force="3"] .shapeInner {
+  --shape-r: var(--pointer-r-3);
+  --shape-x: var(--pointer-x-3);
+  --shape-y: var(--pointer-y-3);
+}
+
+.shape[data-force="4"] .shapeInner {
+  --shape-r: var(--pointer-r-4);
+  --shape-x: var(--pointer-x-4);
+  --shape-y: var(--pointer-y-4);
+}
+
+.shape[data-kind="dot"] .shapeInner,
+.shape[data-kind="ellipse"] .shapeInner,
+.shape[data-kind="ring"] .shapeInner {
+  border-radius: 999px;
+}
+
+.shape[data-kind="diamond"] .shapeInner {
+  --base-rotate: 45deg;
+  border-radius: 0.08rem;
+}
+
+.shape[data-kind="square"] .shapeInner {
+  border-radius: 0.18rem;
+}
+
+.shape[data-kind="line"] .shapeInner {
+  border: 0;
+  background: linear-gradient(90deg, transparent, rgba(242, 240, 235, 0.58), transparent);
+  box-shadow:
+    0 0 16px rgba(242, 240, 235, 0.28),
+    0 0 34px rgba(213, 163, 33, 0.1);
+}
+
+.shape[data-kind="ring"] .shapeInner {
+  background: transparent;
+  box-shadow:
+    0 0 16px rgba(242, 240, 235, 0.28),
+    inset 0 0 16px rgba(242, 240, 235, 0.08);
+}
+
+.shape[data-tone="gold"] .shapeInner {
+  border-color: rgba(213, 163, 33, 0.5);
+  background:
+    radial-gradient(circle at 45% 45%, rgba(213, 163, 33, 0.34), transparent 55%),
+    rgba(213, 163, 33, 0.08);
+  box-shadow:
+    0 0 16px rgba(213, 163, 33, 0.28),
+    0 0 42px rgba(213, 163, 33, 0.12),
+    inset 0 0 14px rgba(242, 240, 235, 0.08);
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(var(--drift-start), -16vh, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(var(--drift-end), 134vh, 0) rotate(78deg);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .field {
+    opacity: 0.78;
+  }
+
+  .shape:nth-child(n+43) {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .field {
+    opacity: 0.58;
+  }
+
+  .shape:nth-child(n+31) {
+    display: none;
+  }
+}
+
+:global(html[data-motion="reduced"]) .field::before {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(213, 163, 33, 0.06), transparent 18rem),
+    radial-gradient(circle at 18% 68%, rgba(242, 240, 235, 0.055), transparent 16rem);
+}
+
+:global(html[data-motion="reduced"]) .shape {
+  top: var(--static-top);
+  animation: none;
+  opacity: 0.32;
+  transform: none;
+}
+
+:global(html[data-motion="reduced"]) .shape:nth-child(n+19) {
+  display: none;
+}

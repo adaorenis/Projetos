@@ -1,0 +1,231 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(242, 240, 235, 0.026), transparent 22rem),
+    #050505;
+  pointer-events: none;
+  transform-origin: center center;
+  visibility: visible;
+}
+
+.preloader::before,
+.preloader::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.preloader::before {
+  background:
+    linear-gradient(rgba(242, 240, 235, 0.036) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 240, 235, 0.024) 1px, transparent 1px);
+  background-size: 5rem 5rem;
+  mask-image: radial-gradient(circle at center, black, transparent 78%);
+}
+
+.preloader::after {
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.9), transparent 34%, transparent 66%, rgba(5, 5, 5, 0.92)),
+    linear-gradient(90deg, rgba(5, 5, 5, 0.88), transparent 28%, transparent 72%, rgba(5, 5, 5, 0.88));
+}
+
+.stage {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: min(72vw, 41rem);
+  gap: clamp(1rem, 1.8vw, 1.45rem);
+  justify-items: center;
+  will-change: transform, opacity, filter;
+}
+
+.logoShell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1251 / 289;
+  filter: drop-shadow(0 0 18px rgba(242, 240, 235, 0.08));
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.logoShell::before {
+  position: absolute;
+  top: 18%;
+  right: 2%;
+  left: 2%;
+  z-index: 0;
+  height: 34%;
+  background: linear-gradient(90deg, rgba(242, 240, 235, 0.02), rgba(242, 240, 235, 0.14), rgba(242, 240, 235, 0.04));
+  content: "";
+  filter: blur(20px);
+  opacity: 0.08;
+}
+
+.logoImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.logoBase {
+  z-index: 1;
+  opacity: 0.34;
+}
+
+.logoCharge,
+.glitchSlice {
+  background:
+    linear-gradient(90deg, rgba(242, 240, 235, 0.88), #ffffff 42%, #f2f0eb 72%, rgba(242, 240, 235, 0.92)),
+    url("/media/melivora-growth-vetor.svg") center / contain no-repeat;
+  mask-image: url("/media/melivora-growth-vetor.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-image: url("/media/melivora-growth-vetor.svg");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+
+.logoCharge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  filter:
+    brightness(1.04)
+    drop-shadow(0 0 16px rgba(242, 240, 235, 0.18))
+    drop-shadow(0 0 34px rgba(242, 240, 235, 0.08));
+  will-change: clip-path, opacity, filter;
+}
+
+.chargeGlow {
+  position: absolute;
+  top: 49%;
+  left: 0;
+  z-index: 3;
+  width: clamp(5rem, 12vw, 8.4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.4), rgba(242, 240, 235, 0.16) 28%, transparent 66%),
+    radial-gradient(circle, rgba(213, 163, 33, 0.1), transparent 72%);
+  filter: blur(17px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+  will-change: transform, opacity;
+}
+
+.logoScan {
+  position: absolute;
+  top: 5%;
+  bottom: 17%;
+  left: -18%;
+  z-index: 5;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, rgba(242, 240, 235, 0.28), transparent);
+  filter: blur(8px);
+  opacity: 0;
+  transform: skewX(-14deg);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.glitchSlice {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: brightness(1.2) contrast(1.14);
+  will-change: transform, opacity, filter;
+}
+
+.glitchTop {
+  clip-path: inset(0 0 52% 0);
+}
+
+.glitchBottom {
+  clip-path: inset(48% 0 0 0);
+}
+
+.glitchLine {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  z-index: 6;
+  width: 90%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 240, 235, 0.84), transparent);
+  box-shadow:
+    0 0 10px rgba(242, 240, 235, 0.34),
+    0 0 24px rgba(242, 240, 235, 0.16);
+  opacity: 0;
+  transform: scaleX(0.25);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.progress {
+  position: relative;
+  overflow: hidden;
+  width: min(62%, 28rem);
+  height: 1px;
+  background: rgba(242, 240, 235, 0.08);
+}
+
+.progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(242, 240, 235, 0.2), #f2f0eb, rgba(242, 240, 235, 0.42));
+  box-shadow:
+    0 0 14px rgba(242, 240, 235, 0.18),
+    0 0 30px rgba(242, 240, 235, 0.08);
+  will-change: transform;
+}
+
+.exitBloom {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: min(72vw, 42rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 240, 235, 0.24), rgba(242, 240, 235, 0.07) 32%, transparent 68%);
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.42);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 47.99rem) {
+  .stage {
+    width: min(82vw, 26rem);
+  }
+
+  .progress {
+    width: 74%;
+  }
+
+  .chargeGlow {
+    width: clamp(4.2rem, 18vw, 6.2rem);
+    filter: blur(14px);
+  }
+}

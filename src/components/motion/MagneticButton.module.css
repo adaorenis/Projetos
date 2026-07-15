@@ -1,0 +1,53 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  min-height: 3.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(213, 163, 33, 0.72);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(213, 163, 33, 0.27), rgba(213, 163, 33, 0.09)),
+    rgba(5, 5, 5, 0.74);
+  padding: 0.9rem 1.25rem;
+  color: var(--color-text);
+  font-size: var(--font-small);
+  font-weight: 680;
+  line-height: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    border-color 220ms var(--ease-premium),
+    background 220ms var(--ease-premium);
+}
+
+.button::before {
+  position: absolute;
+  inset: 18% 12% auto;
+  height: 60%;
+  border-radius: inherit;
+  background: var(--color-gold-glow);
+  opacity: 0;
+  filter: blur(22px);
+  content: "";
+  transition: opacity 220ms var(--ease-premium);
+}
+
+.button > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--color-gold);
+    background:
+      linear-gradient(135deg, rgba(213, 163, 33, 0.34), rgba(213, 163, 33, 0.12)),
+      rgba(5, 5, 5, 0.8);
+  }
+
+  .button:hover::before {
+    opacity: 1;
+  }
+}

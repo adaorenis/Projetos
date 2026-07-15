@@ -1,0 +1,17 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.label::before {
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-green-deep));
+  content: "";
+}

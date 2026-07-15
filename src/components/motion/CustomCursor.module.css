@@ -1,0 +1,64 @@
+.cursorLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.glow,
+.dot {
+  position: fixed;
+  top: var(--mouse-y);
+  left: var(--mouse-x);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.glow {
+  width: 5.2rem;
+  height: 5.2rem;
+  transform: translate3d(-50%, -50%, 0);
+  background:
+    radial-gradient(circle, rgba(242, 240, 235, 0.24) 0%, rgba(242, 240, 235, 0.12) 28%, transparent 68%),
+    radial-gradient(circle, rgba(213, 163, 33, 0.12), transparent 72%);
+  filter: blur(2px);
+  transition:
+    width 180ms var(--ease-premium),
+    height 180ms var(--ease-premium),
+    opacity 180ms var(--ease-premium);
+}
+
+.dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  transform: translate3d(-50%, -50%, 0);
+  border: 1px solid rgba(242, 240, 235, 0.88);
+  background: rgba(242, 240, 235, 0.94);
+  box-shadow: 0 0 14px rgba(242, 240, 235, 0.34);
+  transition:
+    width 160ms var(--ease-premium),
+    height 160ms var(--ease-premium),
+    background 160ms var(--ease-premium),
+    border-color 160ms var(--ease-premium);
+}
+
+:root[data-cursor-state="active"] .cursorLayer .glow {
+  width: 6.2rem;
+  height: 6.2rem;
+  background:
+    radial-gradient(circle, rgba(213, 163, 33, 0.26) 0%, rgba(242, 240, 235, 0.12) 34%, transparent 70%);
+}
+
+:root[data-cursor-state="active"] .cursorLayer .dot {
+  width: 0.56rem;
+  height: 0.56rem;
+  border-color: rgba(213, 163, 33, 0.74);
+  background: rgba(213, 163, 33, 0.94);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursorLayer {
+    display: none;
+  }
+}

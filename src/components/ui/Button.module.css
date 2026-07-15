@@ -1,0 +1,68 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  padding: 0.85rem 1.2rem;
+  color: var(--color-text);
+  font-size: var(--font-small);
+  font-weight: 620;
+  line-height: 1;
+  transition:
+    border-color 220ms var(--ease-premium),
+    color 220ms var(--ease-premium),
+    background 220ms var(--ease-premium),
+    transform 220ms var(--ease-premium);
+}
+
+.button::after {
+  position: absolute;
+  inset: auto 12% -60% 12%;
+  height: 75%;
+  border-radius: 999px;
+  background: var(--color-gold-glow);
+  opacity: 0;
+  filter: blur(22px);
+  content: "";
+  transition: opacity 220ms var(--ease-premium);
+}
+
+.button span,
+.button svg {
+  position: relative;
+  z-index: 1;
+}
+
+.primary {
+  border-color: rgba(213, 163, 33, 0.72);
+  background: linear-gradient(135deg, rgba(213, 163, 33, 0.24), rgba(213, 163, 33, 0.08));
+}
+
+.secondary {
+  background: rgba(242, 240, 235, 0.05);
+}
+
+.ghost {
+  min-height: auto;
+  border-color: transparent;
+  padding-inline: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--color-gold);
+    color: var(--color-text);
+    transform: translateY(-1px);
+  }
+
+  .button:hover::after {
+    opacity: 1;
+  }
+}
